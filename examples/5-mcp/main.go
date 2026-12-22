@@ -40,7 +40,7 @@ func main() {
 	// Health check — opted out of MCP with WithMCP(false)
 	server.AddHandler(r, "GET", "/health", internal.HealthHandler())
 
-	// OpenAPI documentation at / and /openapi.json
+	// OpenAPI documentation at / and /openapi.json, only with API_DOCS=true
 	if err := server.AddDocHandlers(r); err != nil {
 		gLog.Error(ctx).LogError(err)
 	}

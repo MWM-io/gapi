@@ -28,7 +28,8 @@ func main() {
 	server.AddHandlerFactory(r, "DELETE", "/users/{id}", internal.DeleteHandler)
 
 	// server.AddDocHandlers add handler to expose API documentation.
-	// Go to http://localhost:8080 to see the result
+	// It is off by default: start this example with API_DOCS=true,
+	// then go to http://localhost:8080 to see the result
 	if err := server.AddDocHandlers(r); err != nil {
 		gLog.Error(ctx).LogError(err)
 	}
